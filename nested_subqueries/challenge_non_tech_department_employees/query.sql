@@ -71,7 +71,7 @@ select id,
     else 'No data'
     end as RiskLevel
 from dq_summary dq
-
+group by id
     
 -- 8. SQL Limitations & Alternatives
 
