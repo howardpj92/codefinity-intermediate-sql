@@ -69,6 +69,6 @@ group by id
     
 -- 8. SQL Limitations & Alternatives
 
-
+-- 9. Denormalized data - example where we did not want normalized such as using for dashboard and having all columns in one place accessible for business user
     where salary > '60000.00'`
 
