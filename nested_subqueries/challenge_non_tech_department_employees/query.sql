@@ -36,4 +36,12 @@ full join department d on d.name = e.department
 -- having filters on aggregate data works with group by
 
 `select * from employees
-    where salary > '60000.00'`
+    where salary > '60000.00'
+
+--select * from dbo.shipments
+--where [date] = '2025-01-01' and spid = 'sp01'
+
+--select spid, sum(boxes) as [total boxes]
+--from dbo.shipments
+--group by spid
+--having sum(boxes) > 2000000
