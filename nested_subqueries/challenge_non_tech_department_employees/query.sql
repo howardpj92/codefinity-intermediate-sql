@@ -6,14 +6,19 @@ ORDER BY Last_name, first_name
 -- i see Ethan Hernandez in Inoformation Technology and Research and Development
 */
 
--- check for duplicates
+-- 1. how to check if a table has duplicate data
+
+-- select count(*) 'row count', count(distinct product_id) 'product count' from dbo.shipments
+-- select product_id, count(*) from dbo.shipments 
+-- group by product_id
+
 /*
 select last_name, first_name, count(*) as occurentCount
 from employees
 group by last_name, first_name
 having count(*) > 1
 */
--- compare 2 tables
+-- 2. how to compare 2 tables
 /*
 select 
 d.name,
@@ -26,12 +31,14 @@ end as DataStatus
 FROM employees e
 full join department d on d.name = e.department
 */
--- query wrong results, syntax may be correct but wrong count how to troubleshoot
+
+-- 3. Query works but wrong results, syntax may be correct but wrong count how to troubleshoot
 -- check joins like for how I fixed
 
--- most complex query will use row_num to handle duplicates,
+-- 4. most complex query 
+-- my example row_num to handle duplicates
 
--- difference between where vs HAVING
+-- 5. difference between where vs HAVING
 -- where is filter like on date = 
 -- having filters on aggregate data works with group by
 
@@ -45,3 +52,26 @@ full join department d on d.name = e.department
 --from dbo.shipments
 --group by spid
 --having sum(boxes) > 2000000
+
+-- 6. coalesce() function
+-- pick the first non null value, example at VH where there were several columns that may or may not have a value and business picked the order they wanted to choose from
+select spid, sales_person,
+    coalesce(team, sales_person) as 'Team,
+    location
+from dbo.people
+
+-- 7. Case when example
+    -- used it when I requested to show risk level either high, medium or low on a particular value to flag on dashboad to CSBs need to address number of errors
+
+select id,
+    case
+        when dq.no_errors < 2 then 'low'
+        when dq.no_errors <= 3 and dq.no_errors >= 6 then 'medium'
+        when dq.no_errors >= 7 then 'high'
+    else 'No data'
+    end as RiskLevel
+from dq_summary dq
+    
+-- 8. SQL Limitations & Alternatives
+
+
