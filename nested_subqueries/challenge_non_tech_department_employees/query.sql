@@ -65,12 +65,13 @@ from dbo.people
 
 select id,
     case
-        when dq.no_errors < 2 then 'low'
-        when dq.no_errors = 3 and dq.no_errors >= 6 then 'medium'
-        when dq.no_errors >= 7 then 'high'
+        when count(dq.no_errors) < 2 then 'low'
+        when count(dq.no_errors) = 3 and dq.no_errors >= 6 then 'medium'
+        when count(dq.no_errors) >= 7 then 'high'
     else 'No data'
     end as RiskLevel
 from dq_summary dq
+
     
 -- 8. SQL Limitations & Alternatives
 
